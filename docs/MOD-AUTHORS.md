@@ -92,6 +92,8 @@ string Function T(string english)
 EndFunction
 ```
 
+Papyrus strings keep the case of an equal string the game has seen before, so `GetLanguage` may return `"off"` or `"german"`. Compare them with `==`, which ignores case in Papyrus.
+
 Also available: `GetLanguage(mod)`, `SetLanguage(mod, setting)` (`mod = ""` means all mods), `IsEnabled()` and `SetEnabled(bool)`.
 
 ## Example

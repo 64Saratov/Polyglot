@@ -47,6 +47,7 @@ namespace TF
 			bool             registered = false;
 			std::map<std::string, const Table*> tables;  // code -> table
 			std::string  effective = kEnglish;
+			std::string  lastSetting;  // the setting the mod was last told about (a menu that shows it needs the change too)
 			const Table* cur = nullptr;
 		};
 
@@ -326,10 +327,13 @@ namespace TF
 				const auto e = EffectiveOf(m);
 				const auto* t = e == kOff || e == kEnglish ? nullptr : m.tables.at(e);
 				const bool changed = e != m.effective;
+				const auto setting = SettingOf(m);
+				const bool settingChanged = setting != m.lastSetting;
 				if (changed) logger::info("{}: {} -> {}", m.name, m.effective, e);
 				m.effective = e;
+				m.lastSetting = setting;
 				m.cur = t;
-				if (m.registered && (changed || force)) calls.push_back({ m.cb, Intern(m.name), Intern(e), m.user });
+				if (m.registered && (changed || settingChanged || force)) calls.push_back({ m.cb, Intern(m.name), Intern(e), m.user });
 				if (userAction && changed && m.registered && !m.restart.empty()) restart.push_back(std::format("{} ({})", m.display, m.restart));
 			}
 			if (!restart.empty()) {
@@ -369,6 +373,7 @@ namespace TF
 				m.user = user;
 				m.registered = true;
 				m.effective = EffectiveOf(m);
+				m.lastSetting = SettingOf(m);
 				m.cur = m.effective == kOff || m.effective == kEnglish ? nullptr : m.tables.at(m.effective);
 				logger::info("registered: {} ('{}'), language {}{}", m.name, m.display, m.effective, m.restart.empty() ? "" : ", restart needed for: " + m.restart);
 				calls.push_back({ m.cb, Intern(m.name), Intern(m.effective), m.user });
