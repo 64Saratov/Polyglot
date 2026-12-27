@@ -23,7 +23,7 @@ Dynamic Translation Framework (DTF) is a different mod with a different job, and
 | DLL / plugin name | `Polyglot.dll` / `Polyglot` | `DynamicTranslationFrameworkSE.dll` |
 | Folder | `Data\SKSE\Plugins\Polyglot\` | `Data\SKSE\Plugins\DynamicTranslationFramework\` |
 | Papyrus script | `Polyglot` | `DynamicTranslationFramework` |
-| SKSE message / ModEvent | `'PGRQ'` to `Polyglot` / `Polyglot_LanguageChanged` | its own provider messages / none |
+| DLL export / SKSE message / ModEvent | `Polyglot_GetInterface` / `'PGRQ'` to `Polyglot` / `Polyglot_LanguageChanged` | its own provider messages / none |
 | Game hooks | **none** | Scaleform translator (vtable) |
 
 No file, folder, script, message or event name is shared, and Polyglot patches nothing in the game. Neither mod replaces the other's texts:

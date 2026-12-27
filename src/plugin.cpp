@@ -211,12 +211,23 @@ namespace
 	}
 }
 
+namespace { std::atomic<bool> g_ready{ false }; }
+
+// API hand-out for every plugin, whatever its load order: PolyglotAPI.h::Get() asks this export first.
+// (SKSE delivers the kRequest message only from plugins loaded before Polyglot.dll.)
+extern "C" __declspec(dllexport) void* Polyglot_GetInterface(std::uint32_t version)
+{
+	if (!g_ready || version > Polyglot::kVersion) return nullptr;
+	return TF::Api();
+}
+
 SKSEPluginLoad(const SKSE::LoadInterface* skse)
 {
 	SKSE::Init(skse);
 	SetupLog();
 	logger::info("Polyglot - In-Game Translation Framework {} (API version {})", SKSE::PluginDeclaration::GetSingleton()->GetVersion().string("."), Polyglot::kVersion);
 	TF::Init();
+	g_ready = true;
 	TF::Api()->Register(kSelf, "Polyglot (this menu)", "F1 menu item name", nullptr, nullptr);  // the menu reads its texts every frame
 	auto msg = SKSE::GetMessagingInterface();
 	msg->RegisterListener(OnSkseMessage);            // from SKSE

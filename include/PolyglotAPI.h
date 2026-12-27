@@ -58,14 +58,31 @@ namespace Polyglot
 		void*         result = nullptr;    // filled by the framework: IV1* (or a newer interface derived from it)
 	};
 
-	// nullptr when the framework is missing or older than minVersion
+	// exported by Polyglot.dll: returns IV1* or nullptr when 'version' is newer than the framework
+	using GetInterfaceFn = void* (*)(std::uint32_t version);
+	inline constexpr const char* kExportName = "Polyglot_GetInterface";
+
+	// nullptr when the framework is missing or older than minVersion.
+	// Asks the DLL export first: SKSE delivers the kRequest message only from plugins that were loaded before
+	// Polyglot.dll (alphabetical order), so the message is only the fallback.
 	inline IV1* Get(std::uint32_t minVersion = kVersion)
 	{
-		Request r;
-		r.version = minVersion;
-		auto* msg = SKSE::GetMessagingInterface();
-		if (!msg || !msg->Dispatch(kRequest, &r, sizeof(r), kPluginName) || !r.result) return nullptr;
-		auto* api = static_cast<IV1*>(r.result);
+		void* result = nullptr;
+#if __has_include(<REX/W32/KERNEL32.h>)
+		if (auto mod = REX::W32::GetModuleHandleW(L"Polyglot.dll"))
+			if (auto fn = reinterpret_cast<GetInterfaceFn>(REX::W32::GetProcAddress(mod, kExportName))) result = fn(minVersion);
+#else
+		if (auto mod = SKSE::WinAPI::GetModuleHandle(L"Polyglot.dll"))
+			if (auto fn = reinterpret_cast<GetInterfaceFn>(SKSE::WinAPI::GetProcAddress(mod, kExportName))) result = fn(minVersion);
+#endif
+		if (!result) {
+			Request r;
+			r.version = minVersion;
+			auto* msg = SKSE::GetMessagingInterface();
+			if (msg && msg->Dispatch(kRequest, &r, sizeof(r), kPluginName)) result = r.result;
+		}
+		if (!result) return nullptr;
+		auto* api = static_cast<IV1*>(result);
 		return api->Version() >= minVersion ? api : nullptr;
 	}
 }
