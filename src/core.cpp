@@ -129,7 +129,7 @@ namespace TF
 			std::error_code ec;
 			std::filesystem::create_directories(SettingsPath().parent_path(), ec);
 			std::ofstream f(SettingsPath(), std::ios::trunc);
-			f << "; In-Game Translation Framework - written by the game (F1 > Translation Framework)\n";
+			f << "; In-Game Translation Framework - written by the game (F1 > In-Game Translation Framework)\n";
 			f << "[General]\nEnabled = " << (g_enabled ? 1 : 0) << "\nDefault = " << g_default << "\n[Mods]\n";
 			for (auto& [k, v] : g_modSetting) f << k << " = " << v << "\n";
 		}

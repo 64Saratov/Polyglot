@@ -164,10 +164,10 @@ namespace
 		case SKSE::MessagingInterface::kDataLoaded:
 			TF::OnDataLoaded();
 			if (SKSEMenuFramework::IsInstalled()) {
-				SKSEMenuFramework::SetSection("Translation Framework");
+				SKSEMenuFramework::SetSection("In-Game Translation Framework");
 				SKSEMenuFramework::AddSectionItem("Languages", Render);
 				SKSEMenuFramework::AddEvent(OnMenuEvent, 0.0f);
-				logger::info("menu: F1 > Translation Framework");
+				logger::info("menu: F1 > In-Game Translation Framework");
 			} else
 				logger::warn("SKSE Menu Framework not installed: no in-game menu (the API and Papyrus still work)");
 			break;

@@ -2,7 +2,7 @@
 
 Players install one framework. Every mod that registers with it gets:
 
-- a language choice in game (F1 > Translation Framework, per mod and "All mods")
+- a language choice in game (F1 > In-Game Translation Framework, per mod and "All mods")
 - translation files in one known place
 - a live switch, with no restart for anything your mod can redraw
 

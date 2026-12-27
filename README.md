@@ -1,7 +1,7 @@
-# In-Game Translation Framework (working title)
+# In-Game Translation Framework
 
 An SKSE plugin for Skyrim SE/AE: mods register with it, and the player switches each mod's language in game.
-The switch is in the SKSE Menu Framework (F1 > Translation Framework), per mod or for all mods at once.
+The switch is in the SKSE Menu Framework (F1 > In-Game Translation Framework), per mod or for all mods at once.
 
 - Translation files live in `Data\SKSE\Plugins\TranslationFramework\<Mod>\<LANGUAGE>.txt|.json`.
 - The C++ API is one MIT header (`include/TranslationFrameworkAPI.h`), with a soft dependency.
