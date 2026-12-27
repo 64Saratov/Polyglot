@@ -154,9 +154,11 @@ namespace TF
 		}
 
 		// same rules as Skyrim-Slot\check_translations.py
-		const std::regex kNamed(R"(\{[^{}|]+\})");
+		const std::regex kNamed(R"(\{[^{}|:][^{}|]*\})");  // {0} {n} {he}; not {} {:.1f} {a|b}
 		const std::regex kChoice(R"(\{[^{}]*\|[^{}]*\})");
-		const std::regex kOrdered(R"(%[-+ #0]*\d*(?:\.\d+)?[diouxXeEfFgGcsp]|\{\})");
+		// printf: no space flag, so "20 % less" is text; fmt {} and {:...}. A text with fmt placeholders has no printf ones (% is text in fmt).
+		const std::regex kPrintf(R"(%[-+#0]*[0-9*]*(?:\.[0-9*]+)?[a-zA-Z%])");
+		const std::regex kFmt(R"(\{(?::[^{}]*)?\})");
 
 		std::vector<std::string> All(const std::string& s, const std::regex& r)
 		{
@@ -172,7 +174,8 @@ namespace TF
 			std::sort(nk.begin(), nk.end());
 			std::sort(nv.begin(), nv.end());
 			if (nk != nv) return "named placeholders differ";
-			if (All(en, kOrdered) != All(tr, kOrdered)) return "%/{} placeholders differ or changed order";
+			auto ordered = [](const std::string& x) { auto f = All(x, kFmt); return f.empty() ? All(x, kPrintf) : f; };
+			if (ordered(en) != ordered(tr)) return "%/{} placeholders differ or changed order";
 			auto ck = All(en, kChoice), cv = All(tr, kChoice);
 			if (ck.size() != cv.size()) return "gender choices differ";
 			for (auto& c : cv)

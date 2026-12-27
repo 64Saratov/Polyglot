@@ -25,7 +25,7 @@ Data\SKSE\Plugins\Polyglot\<YourMod>\<LANGUAGE>.txt   (or .json)
 - **Special keys**: `_name` is the language's name in that language (shown in the menu), and `_by` is the translator.
 - **Placeholders**:
   - `{0}`, `{name}` and `{he}` must stay, but may move.
-  - `%d`, `%s` and `{}` must stay in the same order.
+  - `%d`, `%s`, `{}` and `{:.1f}` must stay in the same order. A `%` with a space after it ("20 % less") is plain text, and so is every `%` in a text that uses `{}`.
   - In `{his|her}`, translate both words and keep exactly two parts.
   - The framework skips an entry that breaks these rules and logs it. Translators can check their files beforehand with `check_translations.py`.
 
