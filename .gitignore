@@ -1,0 +1,14 @@
+# only sources, build scripts and docs are public
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/xmake.lua
+!/xmake-requires.lock
+!/src/
+!/include/
+!/example/
+!/papyrus/
+!/docs/
+!/tools/
+!/data/
