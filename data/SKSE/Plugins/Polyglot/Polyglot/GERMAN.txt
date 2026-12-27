@@ -1,0 +1,23 @@
+# Polyglot - German texts of the F1 menu. English<TAB>German, {0} = a number or name.
+_name	Deutsch
+_by	LencevioX
+Languages	Sprachen
+Automatic	Automatisch
+English	Englisch
+Off	Aus
+Translations by this framework	Übersetzungen durch dieses Framework
+On: every mod below shows the language picked here, if a translation file for it exists.	An: Jede Mod unten zeigt die hier gewählte Sprache, sofern es eine Übersetzungsdatei für sie gibt.
+Off: every mod works exactly as without this framework (English, or its own translation files).	Aus: Jede Mod verhält sich genau wie ohne dieses Framework (Englisch oder ihre eigenen Übersetzungsdateien).
+A translation a mod brings itself always wins. SkyUI MCM texts ($ keys), plugin (ESP) texts and voice files change only after a restart.	Eine Übersetzung, die eine Mod selbst mitbringt, geht immer vor. SkyUI-MCM-Texte ($-Schlüssel), Plugin-Texte (ESP) und Sprachdateien wechseln erst nach einem Neustart.
+Restart required for: {0}	Neustart nötig für: {0}
+All mods	Alle Mods
+Reload files	Dateien neu laden
+Each mod	Jede Mod einzeln
+No mod has registered or brought translation files yet (Data\SKSE\Plugins\Polyglot\<Mod>\).	Noch keine Mod hat sich angemeldet oder Übersetzungsdateien mitgebracht (Data\SKSE\Plugins\Polyglot\<Mod>\).
+Mod	Mod
+Language	Sprache
+Now	Aktuell
+{0} (not running)	{0} (läuft nicht)
+, {0} texts	, {0} Texte
+ by {0}	 von {0}
+ - no translation files	 – keine Übersetzungsdateien

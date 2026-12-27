@@ -1,7 +1,8 @@
+# Example Mod - German. A model translation file for Polyglot (see docs\MOD-AUTHORS.md).
+# One text per line: the English text exactly as the mod uses it, a TAB, then the translation.
+# Keep every {name}, %d/%s and {0} as it is; {his|her} has exactly two parts. \n = new line. Lines starting with # are notes.
 _name	Deutsch
 _by	Example
 Hello from the example mod!	Hallo vom Beispiel-Mod!
 Welcome back, {name}.	Willkommen zurück, {name}.
 The guard lowers {his|her} spear.	Die Wache senkt {seinen|ihren} Speer.
-# a broken line - the framework skips it (lost placeholder):
-Welcome back, {name}.	Willkommen zurück.

@@ -31,6 +31,26 @@ Data\SKSE\Plugins\Polyglot\<YourMod>\<LANGUAGE>.txt   (or .json)
 
 Translators ship their file as a small mod of its own, so it survives updates of your mod.
 
+### Start from the German model
+
+`data/SKSE/Plugins/Polyglot/PolyglotExample/GERMAN.txt` is a model file. Copy it, rename it to your language, and replace the lines:
+
+```
+# Example Mod - German. A model translation file for Polyglot (see docs\MOD-AUTHORS.md).
+_name	Deutsch
+_by	Example
+Hello from the example mod!	Hallo vom Beispiel-Mod!
+Welcome back, {name}.	Willkommen zurück, {name}.
+The guard lowers {his|her} spear.	Die Wache senkt {seinen|ihren} Speer.
+```
+
+Larger real files that work the same way:
+
+- `Polyglot\Polyglot\GERMAN.txt`: Polyglot's own F1 menu. Polyglot registers itself as the mod `Polyglot`, so a translation of its menu is an ordinary translation file too.
+- `Polyglot\MCMReplacer\GERMAN.txt`: MCM Replacer, with numbers as `{0}` and `{1}`.
+
+Ship a German file with your mod if you can. It is the easiest way to see a missing or broken text in the game.
+
 ## C++ (SKSE plugin)
 
 Copy `include/PolyglotAPI.h` into your project. It is MIT licensed.
@@ -104,7 +124,7 @@ Also available: `GetLanguage(mod)`, `SetLanguage(mod, setting)` (`mod = ""` mean
 - logs its texts on every switch
 - shows the lookup order, a `{name}` placeholder and a gender choice
 
-Its translations are in `data/SKSE/Plugins/Polyglot/PolyglotExample/`. The German file contains one deliberately broken line, which the framework skips and logs.
+Its translations are in `data/SKSE/Plugins/Polyglot/PolyglotExample/`. The German file is the model described above.
 
 ## Settings file
 

@@ -8,6 +8,21 @@ using namespace ImGuiMCP;
 
 namespace
 {
+	// ---------- this menu's own texts: Polyglot registers itself as mod "Polyglot" (file Polyglot\Polyglot\<LANG>.txt) ----------
+	constexpr const char* kSelf = "Polyglot";
+	const char* T(const char* en)
+	{
+		auto t = TF::Api()->Translate(kSelf, en);
+		return t && *t ? t : en;
+	}
+	// T() with {0} replaced
+	std::string T(const char* en, const std::string& a0)
+	{
+		std::string s = T(en);
+		if (auto p = s.find("{0}"); p != std::string::npos) s.replace(p, 3, a0);
+		return s;
+	}
+
 	// ---------- API hand-out: Polyglot::Get() sends kRequest to us, we fill in the pointer ----------
 	void OnAnyMessage(SKSE::MessagingInterface::Message* m)
 	{
@@ -62,9 +77,9 @@ namespace
 
 	std::string Shown(const std::string& code, const std::vector<TF::LangView>& langs)
 	{
-		if (code == "AUTO") return "Automatic";
-		if (code == "ENGLISH") return "English";
-		if (code == "OFF") return "Off";
+		if (code == "AUTO") return T("Automatic");
+		if (code == "ENGLISH") return T("English");
+		if (code == "OFF") return T("Off");
 		for (auto& l : langs)
 			if (l.code == code) return l.name == l.code ? l.code : std::format("{} ({})", l.name, l.code);
 		return code;
@@ -75,8 +90,8 @@ namespace
 	{
 		std::string pick;
 		if (BeginCombo(id, Shown(setting, langs).c_str())) {
-			if (Selectable("Automatic", setting == "AUTO")) pick = "AUTO";
-			if (Selectable("English", setting == "ENGLISH")) pick = "ENGLISH";
+			if (Selectable(T("Automatic"), setting == "AUTO")) pick = "AUTO";
+			if (Selectable(T("English"), setting == "ENGLISH")) pick = "ENGLISH";
 			for (auto& l : langs) {
 				auto label = Shown(l.code, langs);
 				if (Selectable(label.c_str(), setting == l.code)) pick = l.code;
@@ -91,47 +106,49 @@ namespace
 		if (g_frames++ % 30 == 0) Refresh();  // twice a second is plenty; an action refreshes at once
 
 		bool on = g_enabled;
-		if (Checkbox("Translations by this framework", &on)) {
+		if (Checkbox(T("Translations by this framework"), &on)) {
 			TF::SetEnabled(on);
 			Refresh();
 		}
-		TextWrapped(on ? "On: every mod below shows the language picked here, if a translation file for it exists."
-		               : "Off: every mod works exactly as without this framework (English, or its own translation files).");
-		TextDisabled("A translation a mod brings itself always wins. SkyUI MCM texts ($ keys), plugin (ESP) texts and voice files change only after a restart.");
+		TextWrapped("%s", on ? T("On: every mod below shows the language picked here, if a translation file for it exists.")
+		                     : T("Off: every mod works exactly as without this framework (English, or its own translation files)."));
+		TextDisabled("%s", T("A translation a mod brings itself always wins. SkyUI MCM texts ($ keys), plugin (ESP) texts and voice files change only after a restart."));
 
 		if (!g_note.empty()) {
-			TextColored(ImVec4(1.0f, 0.75f, 0.3f, 1.0f), "%s", g_note.c_str());
+			constexpr std::string_view pre = "Restart required for: ";
+			auto note = g_note.starts_with(pre) ? T("Restart required for: {0}", g_note.substr(pre.size())) : g_note;
+			TextColored(ImVec4(1.0f, 0.75f, 0.3f, 1.0f), "%s", note.c_str());
 			if (SmallButton("OK##note")) {
 				TF::ClearRestartNote();
 				Refresh();
 			}
 		}
 
-		SeparatorText("All mods");
+		SeparatorText(T("All mods"));
 		if (auto p = LangCombo("##all", g_default, g_all); !p.empty()) {
 			TF::SetLanguage(nullptr, p.c_str());
 			Refresh();
 		}
 		SameLine();
-		if (Button("Reload files")) {
+		if (Button(T("Reload files"))) {
 			TF::Reload();
 			Refresh();
 		}
 
-		SeparatorText("Each mod");
+		SeparatorText(T("Each mod"));
 		if (g_view.empty()) {
-			TextWrapped("No mod has registered or brought translation files yet (Data\\SKSE\\Plugins\\Polyglot\\<Mod>\\).");
+			TextWrapped("%s", T("No mod has registered or brought translation files yet (Data\\SKSE\\Plugins\\Polyglot\\<Mod>\\)."));
 			return;
 		}
 		if (BeginTable("mods", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
-			TableSetupColumn("Mod", 0, 1.2f);
-			TableSetupColumn("Language", 0, 1.0f);
-			TableSetupColumn("Now", 0, 1.6f);
+			TableSetupColumn(T("Mod"), 0, 1.2f);
+			TableSetupColumn(T("Language"), 0, 1.0f);
+			TableSetupColumn(T("Now"), 0, 1.6f);
 			for (auto& m : g_view) {
 				TableNextRow();
 				TableSetColumnIndex(0);
 				if (m.registered) Text("%s", m.display.c_str());
-				else TextDisabled("%s (not running)", m.display.c_str());
+				else TextDisabled("%s", T("{0} (not running)", m.display).c_str());
 				TableSetColumnIndex(1);
 				PushID(m.name.c_str());
 				if (auto p = LangCombo("##lang", m.setting, m.langs); !p.empty()) {
@@ -141,9 +158,9 @@ namespace
 				PopID();
 				TableSetColumnIndex(2);
 				auto now = Shown(m.effective, m.langs);
-				if (m.count) now += std::format(", {} texts", m.count);
-				if (!m.by.empty()) now += " by " + m.by;
-				if (m.langs.empty()) now += " - no translation files";
+				if (m.count) now += T(", {0} texts", std::to_string(m.count));
+				if (!m.by.empty()) now += T(" by {0}", m.by);
+				if (m.langs.empty()) now += T(" - no translation files");
 				Text("%s", now.c_str());
 				if (!m.note.empty()) TextDisabled("%s", m.note.c_str());
 			}
@@ -165,7 +182,7 @@ namespace
 			TF::OnDataLoaded();
 			if (SKSEMenuFramework::IsInstalled()) {
 				SKSEMenuFramework::SetSection("Polyglot");
-				SKSEMenuFramework::AddSectionItem("Languages", Render);
+				SKSEMenuFramework::AddSectionItem(T("Languages"), Render);  // fixed until the next start
 				SKSEMenuFramework::AddEvent(OnMenuEvent, 0.0f);
 				logger::info("menu: F1 > Polyglot");
 			} else
@@ -200,6 +217,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 	SetupLog();
 	logger::info("Polyglot - In-Game Translation Framework {} (API version {})", SKSE::PluginDeclaration::GetSingleton()->GetVersion().string("."), Polyglot::kVersion);
 	TF::Init();
+	TF::Api()->Register(kSelf, "Polyglot (this menu)", "F1 menu item name", nullptr, nullptr);  // the menu reads its texts every frame
 	auto msg = SKSE::GetMessagingInterface();
 	msg->RegisterListener(OnSkseMessage);            // from SKSE
 	msg->RegisterListener(nullptr, OnAnyMessage);    // API requests from any plugin
