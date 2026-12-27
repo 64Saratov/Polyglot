@@ -2,7 +2,7 @@ set_xmakever('3.0.1')
 -- CommonLibSSE-NG checkout: lib/commonlibsse-ng, or set COMMONLIB_PATH
 includes(os.getenv('COMMONLIB_PATH') or 'lib/commonlibsse-ng')
 
-set_project('TranslationFramework')
+set_project('Polyglot')
 set_version('1.0.0')
 
 set_languages('c++23')
@@ -12,11 +12,11 @@ set_toolset('msvc', 'ninja')
 
 add_rules('mode.debug', 'mode.releasedbg', 'mode.release')
 
-target('TranslationFramework')
+target('Polyglot')
     add_deps('commonlibsse-ng')
     set_symbols('debug')
     add_rules('commonlibsse-ng.plugin', {
-        name        = 'TranslationFramework',
+        name        = 'Polyglot',
         author      = 'LencevioX',
         description = 'In-game translation framework: mods register, the player switches each mod\'s language in game.'
     })
@@ -26,13 +26,13 @@ target('TranslationFramework')
     set_pcxxheader('src/pch.h')
 
 -- example mod for mod authors (not shipped to players)
-target('TFExample')
+target('PolyglotExample')
     add_deps('commonlibsse-ng')
     set_symbols('debug')
     add_rules('commonlibsse-ng.plugin', {
-        name        = 'TFExample',
+        name        = 'PolyglotExample',
         author      = 'LencevioX',
-        description = 'Example client of the In-Game Translation Framework.'
+        description = 'Example client of the Polyglot - In-Game Translation Framework.'
     })
     add_files('example/**.cpp')
     add_headerfiles('example/**.h', 'include/**.h')

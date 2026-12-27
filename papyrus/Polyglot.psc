@@ -1,6 +1,6 @@
-Scriptname TranslationFramework Hidden
-{In-Game Translation Framework - Papyrus API. Soft dependency: check Game.GetModByName / SKSE.GetPluginVersion("TranslationFramework") > 0 first.
- Language changes arrive as ModEvent "TF_LanguageChanged" (strArg = mod name) - RegisterForModEvent("TF_LanguageChanged", "OnTFLanguage").}
+Scriptname Polyglot Hidden
+{Polyglot - In-Game Translation Framework - Papyrus API. Soft dependency: check Game.GetModByName / SKSE.GetPluginVersion("Polyglot") > 0 first.
+ Language changes arrive as ModEvent "Polyglot_LanguageChanged" (strArg = mod name) - RegisterForModEvent("Polyglot_LanguageChanged", "OnTFLanguage").}
 
 ; announce your mod; restartParts: what changes only after a restart, e.g. "MCM page" ("" = everything live)
 bool Function Register(string modName, string displayName, string restartParts = "") global native

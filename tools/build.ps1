@@ -1,4 +1,4 @@
-# Builds TranslationFramework.dll + TFExample.dll (xmake, release) and the Papyrus script. Prints only errors and the result.
+# Builds Polyglot.dll + PolyglotExample.dll (xmake, release) and the Papyrus script. Prints only errors and the result.
 $ErrorActionPreference = 'Continue'
 $proj = Split-Path $PSScriptRoot -Parent
 $game = 'C:\Steam\steamapps\common\Skyrim Special Edition'
@@ -11,7 +11,7 @@ try {
     $ok = $LASTEXITCODE -eq 0
     Get-Content "$proj\build.log" | Where-Object { $_ -match 'error|warning C4(?!100)' } | Select-Object -First 40
     New-Item -ItemType Directory -Force "$proj\build\scripts" | Out-Null
-    & "$game\Papyrus Compiler\PapyrusCompiler.exe" "$proj\papyrus\TranslationFramework.psc" -f="TESV_Papyrus_Flags.flg" `
+    & "$game\Papyrus Compiler\PapyrusCompiler.exe" "$proj\papyrus\Polyglot.psc" -f="TESV_Papyrus_Flags.flg" `
         -i="$proj\papyrus;$game\Data\Source\Scripts;$game\Data\Scripts\Source" -o="$proj\build\scripts" -op -q
-    if ($ok) { "BUILD OK: " + (Get-Item "$proj\build\windows\x64\release\TranslationFramework.dll").LastWriteTime } else { 'BUILD FAILED' }
+    if ($ok) { "BUILD OK: " + (Get-Item "$proj\build\windows\x64\release\Polyglot.dll").LastWriteTime } else { 'BUILD FAILED' }
 } finally { Pop-Location }

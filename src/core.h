@@ -1,7 +1,7 @@
 #pragma once
-#include "TranslationFrameworkAPI.h"
+#include "PolyglotAPI.h"
 
-// In-Game Translation Framework core: translation files, settings, the language in effect per mod, the C++ API.
+// Polyglot - In-Game Translation Framework core: translation files, settings, the language in effect per mod, the C++ API.
 namespace TF
 {
 	struct LangView
@@ -20,7 +20,7 @@ namespace TF
 	void OnDataLoaded();  // CJK detection, languages in effect again
 	void OnGameLoaded();  // first load / new game: CJK detection once more (names of mods that load late)
 
-	TranslationFramework::IV1* Api();
+	Polyglot::IV1* Api();
 
 	// for the menu and Papyrus (any thread)
 	std::vector<ModView>  Mods();

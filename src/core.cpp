@@ -1,7 +1,7 @@
-// In-Game Translation Framework core. Spec: Skyrim-Slot\Translation-Framework-Spec.md
+// Polyglot - In-Game Translation Framework core. Spec: Skyrim-Slot\Translation-Framework-Spec.md
 //
-// Files   : Data\SKSE\Plugins\TranslationFramework\<Mod>\<LANG>.json|.txt (English -> translation; .txt wins)
-// Settings: <My Games>\Skyrim Special Edition\SKSE\TranslationFramework\Settings.ini
+// Files   : Data\SKSE\Plugins\Polyglot\<Mod>\<LANG>.json|.txt (English -> translation; .txt wins)
+// Settings: <My Games>\Skyrim Special Edition\SKSE\Polyglot\Settings.ini
 // Threads : every API function locks g_lock briefly; callbacks and ModEvents always run on the main thread, never
 //           under the lock. Loaded tables and returned strings are never freed (pointers stay valid all session).
 #include "core.h"
@@ -18,13 +18,13 @@ namespace TF
 {
 	namespace
 	{
-		using namespace TranslationFramework;
+		using namespace Polyglot;
 		using json = nlohmann::json;
 
 		constexpr const char* kAuto = "AUTO";
 		constexpr const char* kEnglish = "ENGLISH";
 		constexpr const char* kOff = "OFF";
-		constexpr const char* kModEvent = "TF_LanguageChanged";
+		constexpr const char* kModEvent = "Polyglot_LanguageChanged";
 
 		struct CaseLess
 		{
@@ -92,11 +92,11 @@ namespace TF
 			return ValidName(v) && v != kOff ? v : std::string();
 		}
 
-		std::filesystem::path Root() { return std::filesystem::path("Data") / "SKSE" / "Plugins" / "TranslationFramework"; }
+		std::filesystem::path Root() { return std::filesystem::path("Data") / "SKSE" / "Plugins" / "Polyglot"; }
 		std::filesystem::path SettingsPath()
 		{
 			auto d = SKSE::log::log_directory();
-			return (d ? *d : std::filesystem::path(".")) / "TranslationFramework" / "Settings.ini";
+			return (d ? *d : std::filesystem::path(".")) / "Polyglot" / "Settings.ini";
 		}
 
 		// ---------- settings ----------
@@ -129,7 +129,7 @@ namespace TF
 			std::error_code ec;
 			std::filesystem::create_directories(SettingsPath().parent_path(), ec);
 			std::ofstream f(SettingsPath(), std::ios::trunc);
-			f << "; In-Game Translation Framework - written by the game (F1 > In-Game Translation Framework)\n";
+			f << "; Polyglot - In-Game Translation Framework - written by the game (F1 > Polyglot)\n";
 			f << "[General]\nEnabled = " << (g_enabled ? 1 : 0) << "\nDefault = " << g_default << "\n[Mods]\n";
 			for (auto& [k, v] : g_modSetting) f << k << " = " << v << "\n";
 		}
@@ -535,7 +535,7 @@ namespace TF
 		Fire(std::move(calls), {});
 	}
 
-	TranslationFramework::IV1* Api() { return &g_api; }
+	Polyglot::IV1* Api() { return &g_api; }
 
 	std::vector<ModView> Mods()
 	{

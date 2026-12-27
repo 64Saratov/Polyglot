@@ -1,16 +1,16 @@
-// Example client of the In-Game Translation Framework - the smallest useful mod. MIT License, copy freely.
+// Example client of the Polyglot - In-Game Translation Framework - the smallest useful mod. MIT License, copy freely.
 // What it shows:
-//   1. soft dependency: TranslationFramework::Get() at kPostLoad; nullptr = framework missing -> plain English
+//   1. soft dependency: Polyglot::Get() at kPostLoad; nullptr = framework missing -> plain English
 //   2. Register with what needs a restart, and a callback that reloads texts on the main thread
 //   3. lookup order: own/external translation -> framework -> English
 //   4. a {name} placeholder filled in after translating, and a gender choice {his|her}
-// Log: My Games\Skyrim Special Edition\SKSE\TFExample.log
-#include "TranslationFrameworkAPI.h"
+// Log: My Games\Skyrim Special Edition\SKSE\PolyglotExample.log
+#include "PolyglotAPI.h"
 
 namespace
 {
-	constexpr const char* kMod = "TFExample";
-	TranslationFramework::IV1* g_tf = nullptr;
+	constexpr const char* kMod = "PolyglotExample";
+	Polyglot::IV1* g_tf = nullptr;
 
 	// 1) your own / external translation would be checked here first (e.g. a translation.json your mod always had)
 	const char* OwnTranslation(const char*) { return nullptr; }
@@ -58,7 +58,7 @@ namespace
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
 		if (m->type == SKSE::MessagingInterface::kPostLoad) {
-			g_tf = TranslationFramework::Get();
+			g_tf = Polyglot::Get();
 			if (!g_tf) {
 				logger::info("Translation Framework not installed: English only");
 				ShowTexts("no framework");
@@ -73,8 +73,8 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 {
 	SKSE::Init(skse);
 	if (auto path = SKSE::log::log_directory()) {
-		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*path / "TFExample.log").string(), true);
-		auto log = std::make_shared<spdlog::logger>("TFExample", sink);
+		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*path / "PolyglotExample.log").string(), true);
+		auto log = std::make_shared<spdlog::logger>("PolyglotExample", sink);
 		log->set_pattern("[%H:%M:%S.%e] %v");
 		log->flush_on(spdlog::level::info);
 		spdlog::set_default_logger(log);

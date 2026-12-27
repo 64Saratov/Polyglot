@@ -1,5 +1,5 @@
-// In-Game Translation Framework: SKSE entry, API hand-out (SKSE message 'TFRQ'), Papyrus functions, F1 menu.
-// Log: My Games\Skyrim Special Edition\SKSE\TranslationFramework.log
+// Polyglot - In-Game Translation Framework: SKSE entry, API hand-out (SKSE message 'PGRQ'), Papyrus functions, F1 menu.
+// Log: My Games\Skyrim Special Edition\SKSE\Polyglot.log
 #include "core.h"
 
 #include "SKSEMenuFramework.h"
@@ -8,12 +8,12 @@ using namespace ImGuiMCP;
 
 namespace
 {
-	// ---------- API hand-out: TranslationFramework::Get() sends kRequest to us, we fill in the pointer ----------
+	// ---------- API hand-out: Polyglot::Get() sends kRequest to us, we fill in the pointer ----------
 	void OnAnyMessage(SKSE::MessagingInterface::Message* m)
 	{
-		if (!m || m->type != TranslationFramework::kRequest || !m->data || m->dataLen < sizeof(TranslationFramework::Request)) return;
-		auto* r = static_cast<TranslationFramework::Request*>(m->data);
-		if (r->version <= TranslationFramework::kVersion) r->result = TF::Api();
+		if (!m || m->type != Polyglot::kRequest || !m->data || m->dataLen < sizeof(Polyglot::Request)) return;
+		auto* r = static_cast<Polyglot::Request*>(m->data);
+		if (r->version <= Polyglot::kVersion) r->result = TF::Api();
 		logger::info("API version {} handed to {}{}", r->version, m->sender ? m->sender : "?", r->result ? "" : " (refused: too new)");
 	}
 
@@ -34,7 +34,7 @@ namespace
 
 	bool RegisterFuncs(RE::BSScript::IVirtualMachine* vm)
 	{
-		constexpr auto s = "TranslationFramework";
+		constexpr auto s = "Polyglot";
 		vm->RegisterFunction("Register", s, PRegister);
 		vm->RegisterFunction("Translate", s, PTranslate);
 		vm->RegisterFunction("GetLanguage", s, PGetLanguage);
@@ -120,7 +120,7 @@ namespace
 
 		SeparatorText("Each mod");
 		if (g_view.empty()) {
-			TextWrapped("No mod has registered or brought translation files yet (Data\\SKSE\\Plugins\\TranslationFramework\\<Mod>\\).");
+			TextWrapped("No mod has registered or brought translation files yet (Data\\SKSE\\Plugins\\Polyglot\\<Mod>\\).");
 			return;
 		}
 		if (BeginTable("mods", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
@@ -164,10 +164,10 @@ namespace
 		case SKSE::MessagingInterface::kDataLoaded:
 			TF::OnDataLoaded();
 			if (SKSEMenuFramework::IsInstalled()) {
-				SKSEMenuFramework::SetSection("In-Game Translation Framework");
+				SKSEMenuFramework::SetSection("Polyglot");
 				SKSEMenuFramework::AddSectionItem("Languages", Render);
 				SKSEMenuFramework::AddEvent(OnMenuEvent, 0.0f);
-				logger::info("menu: F1 > In-Game Translation Framework");
+				logger::info("menu: F1 > Polyglot");
 			} else
 				logger::warn("SKSE Menu Framework not installed: no in-game menu (the API and Papyrus still work)");
 			break;
@@ -184,7 +184,7 @@ namespace
 	{
 		auto path = SKSE::log::log_directory();
 		if (!path) return;
-		*path /= "TranslationFramework.log";
+		*path /= "Polyglot.log";
 		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->string(), true);
 		auto log = std::make_shared<spdlog::logger>("TF", sink);
 		log->set_pattern("[%H:%M:%S.%e] [%l] %v");
@@ -198,7 +198,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 {
 	SKSE::Init(skse);
 	SetupLog();
-	logger::info("In-Game Translation Framework {} (API version {})", SKSE::PluginDeclaration::GetSingleton()->GetVersion().string("."), TranslationFramework::kVersion);
+	logger::info("Polyglot - In-Game Translation Framework {} (API version {})", SKSE::PluginDeclaration::GetSingleton()->GetVersion().string("."), Polyglot::kVersion);
 	TF::Init();
 	auto msg = SKSE::GetMessagingInterface();
 	msg->RegisterListener(OnSkseMessage);            // from SKSE

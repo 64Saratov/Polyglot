@@ -1,8 +1,8 @@
-# In-Game Translation Framework: guide for mod authors
+# Polyglot - In-Game Translation Framework: guide for mod authors
 
 Players install one framework. Every mod that registers with it gets:
 
-- a language choice in game (F1 > In-Game Translation Framework, per mod and "All mods")
+- a language choice in game (F1 > Polyglot, per mod and "All mods")
 - translation files in one known place
 - a live switch, with no restart for anything your mod can redraw
 
@@ -11,7 +11,7 @@ Your mod keeps working without the framework (soft dependency).
 ## Translation files
 
 ```
-Data\SKSE\Plugins\TranslationFramework\<YourMod>\<LANGUAGE>.txt   (or .json)
+Data\SKSE\Plugins\Polyglot\<YourMod>\<LANGUAGE>.txt   (or .json)
 ```
 
 - **`<YourMod>`**: the name you register with. Use ASCII letters, digits, `_` and `-`.
@@ -33,19 +33,19 @@ Translators ship their file as a small mod of its own, so it survives updates of
 
 ## C++ (SKSE plugin)
 
-Copy `include/TranslationFrameworkAPI.h` into your project. It is MIT licensed.
+Copy `include/PolyglotAPI.h` into your project. It is MIT licensed.
 
 ```cpp
-#include "TranslationFrameworkAPI.h"
+#include "PolyglotAPI.h"
 
-static TranslationFramework::IV1* g_tf = nullptr;
+static Polyglot::IV1* g_tf = nullptr;
 
 // main thread: once right after Register, then on every change (also "OFF" = master switch off)
 void OnLanguage(const char* mod, const char* language, void*) { ReloadTexts(); RedrawMenus(); }
 
 // in your SKSE message listener
 case SKSE::MessagingInterface::kPostLoad:
-    if ((g_tf = TranslationFramework::Get()))   // nullptr: framework not installed -> English / your own way
+    if ((g_tf = Polyglot::Get()))   // nullptr: framework not installed -> English / your own way
         g_tf->Register("YourMod", "Your Mod", "MCM page", OnLanguage, nullptr);
     break;
 
@@ -71,9 +71,9 @@ std::string T(const char* english)
 
 ```papyrus
 Event OnInit()
-    if SKSE.GetPluginVersion("TranslationFramework") > 0
-        TranslationFramework.Register("YourMod", "Your Mod", "MCM page")
-        RegisterForModEvent("TF_LanguageChanged", "OnTFLanguage")
+    if SKSE.GetPluginVersion("Polyglot") > 0
+        Polyglot.Register("YourMod", "Your Mod", "MCM page")
+        RegisterForModEvent("Polyglot_LanguageChanged", "OnTFLanguage")
     endif
 EndEvent
 
@@ -84,7 +84,7 @@ Event OnTFLanguage(string eventName, string modName, float numArg, Form sender)
 EndEvent
 
 string Function T(string english)
-    string t = TranslationFramework.Translate("YourMod", english)   ; "" = no translation
+    string t = Polyglot.Translate("YourMod", english)   ; "" = no translation
     if t == ""
         return english
     endif
@@ -98,17 +98,17 @@ Also available: `GetLanguage(mod)`, `SetLanguage(mod, setting)` (`mod = ""` mean
 
 ## Example
 
-`example/plugin.cpp` (TFExample) is a complete client:
+`example/plugin.cpp` (PolyglotExample) is a complete client:
 
 - registers with the framework
 - logs its texts on every switch
 - shows the lookup order, a `{name}` placeholder and a gender choice
 
-Its translations are in `data/SKSE/Plugins/TranslationFramework/TFExample/`. The German file contains one deliberately broken line, which the framework skips and logs.
+Its translations are in `data/SKSE/Plugins/Polyglot/PolyglotExample/`. The German file contains one deliberately broken line, which the framework skips and logs.
 
 ## Settings file
 
-`My Games\Skyrim Special Edition\SKSE\TranslationFramework\Settings.ini`:
+`My Games\Skyrim Special Edition\SKSE\Polyglot\Settings.ini`:
 
 - `Enabled`: the master switch. `0` means every mod works as if the framework were not installed.
 - `Default`: the language for every mod that has no choice of its own.
