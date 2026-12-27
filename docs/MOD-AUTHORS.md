@@ -27,6 +27,7 @@ Data\SKSE\Plugins\Polyglot\<YourMod>\<LANGUAGE>.txt   (or .json)
   - `{0}`, `{name}` and `{he}` must stay, but may move.
   - `%d`, `%s`, `{}` and `{:.1f}` must stay in the same order. A `%` with a space after it ("20 % less") is plain text, and so is every `%` in a text that uses `{}`.
   - In `{his|her}`, translate both words and keep exactly two parts.
+  - Pronouns `{he}`, `{him}`, `{his}`, `{himself}` (also capitalised) may be left out or replaced by a gender choice, such as German `{ihn|sie}`. A translation may also add gender choices of its own.
   - The framework skips an entry that breaks these rules and logs it. Translators can check their files beforehand with `check_translations.py`.
 
 Translators ship their file as a small mod of its own, so it survives updates of your mod.

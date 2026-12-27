@@ -173,11 +173,19 @@ namespace TF
 			auto nk = All(noChoice(en), kNamed), nv = All(noChoice(tr), kNamed);
 			std::sort(nk.begin(), nk.end());
 			std::sort(nv.begin(), nv.end());
-			if (nk != nv) return "named placeholders differ";
+			auto ck = All(en, kChoice), cv = All(tr, kChoice);
+			if (nk != nv) {
+				// a pronoun ({he} {him} {his} …) may be left out or become a gender choice like {ihn|sie}: languages with cases need that
+				static const std::set<std::string> kPronoun{ "{he}", "{He}", "{him}", "{Him}", "{his}", "{His}", "{himself}", "{Himself}" };
+				std::vector<std::string> lost, added;
+				std::set_difference(nk.begin(), nk.end(), nv.begin(), nv.end(), std::back_inserter(lost));
+				std::set_difference(nv.begin(), nv.end(), nk.begin(), nk.end(), std::back_inserter(added));
+				bool pronounsOnly = std::all_of(lost.begin(), lost.end(), [](auto& x) { return kPronoun.contains(x); });
+				if (!added.empty() || !pronounsOnly) return "named placeholders differ";
+			}
 			auto ordered = [](const std::string& x) { auto f = All(x, kFmt); return f.empty() ? All(x, kPrintf) : f; };
 			if (ordered(en) != ordered(tr)) return "%/{} placeholders differ or changed order";
-			auto ck = All(en, kChoice), cv = All(tr, kChoice);
-			if (ck.size() != cv.size()) return "gender choices differ";
+			if (cv.size() < ck.size()) return "gender choices differ";  // more is fine: a language may need one where English needs none
 			for (auto& c : cv)
 				if (std::count(c.begin(), c.end(), '|') != 1) return "gender choice needs exactly two parts";
 			return {};
