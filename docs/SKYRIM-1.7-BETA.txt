@@ -1,0 +1,21 @@
+Polyglot - Skyrim 1.7 beta (UNTESTED)
+=====================================
+
+This is the normal Polyglot with its DLL built for Skyrim 1.7.104 (SKSE 2.3.1, Address Library v13).
+It has NOT been tested in game on 1.7: the author does not run 1.7. It is built from the same source as the
+SE/AE version, against alandtse's CommonLibSSE-NG 22.3, which supports 1.7.104. Polyglot patches nothing in the
+game and uses no fixed game addresses of its own, so the port should work, but please treat it as a beta.
+
+Use it only on Skyrim 1.7.x. On SE 1.5.97 and AE 1.6.x use the main file.
+
+The in-game menu (F1) is drawn by SKSE Menu Framework, so you also need a SKSE Menu Framework build that runs
+on Skyrim 1.7. Without it, mods still get their translations, but you cannot switch languages in game.
+
+Mods that use Polyglot need their own 1.7 build too.
+
+If something goes wrong, please report on the Nexus page with:
+- your game version and SKSE version
+- Documents\My Games\Skyrim Special Edition\SKSE\Polyglot.log (with the game closed)
+- a crash log, if the game crashed
+
+Your saves are safe either way: Polyglot writes nothing into them. Remove the mod and everything is as before.
