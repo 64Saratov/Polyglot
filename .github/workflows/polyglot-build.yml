@@ -1,0 +1,38 @@
+name: polyglot-build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch CommonLibSSE-NG
+        run: git clone --depth 1 --branch ng https://github.com/alandtse/CommonLibSSE-NG.git lib/commonlibsse-ng
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Configure
+        run: xmake f -y -a x64 -m release
+
+      - name: Build
+        run: xmake -y
+
+      - name: Collect DLL
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifact | Out-Null
+          Get-ChildItem -Recurse -Include *.dll,*.pdb |
+            Where-Object { $_.FullName -notmatch '\\packages\\' } |
+            Copy-Item -Destination artifact
+          Get-ChildItem artifact
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Polyglot-build
+          path: artifact/
