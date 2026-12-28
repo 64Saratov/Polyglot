@@ -18,4 +18,7 @@ If something goes wrong, please report on the Nexus page with:
 - Documents\My Games\Skyrim Special Edition\SKSE\Polyglot.log (with the game closed)
 - a crash log, if the game crashed
 
+Polyglot only translates mods that support it (they register with it and bring translations for it).
+It does not translate Skyrim itself or other mods.
+
 Your saves are safe either way: Polyglot writes nothing into them. Remove the mod and everything is as before.

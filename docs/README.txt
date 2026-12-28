@@ -19,7 +19,9 @@ Translation files made by other people keep their own terms.
 Requirements: Skyrim SE 1.5.97 or AE 1.6.x (not VR), SKSE64, Address Library for SKSE Plugins,
 SKSE Menu Framework (for the in-game menu).
 
-Usage: F1 > Polyglot > Languages. Pick a language for all mods at once or for each mod on its own.
+Polyglot is a framework: it translates only mods that support it and bring translations for it
+(for example MCM Replacer, Paths of the Elements, Heartbound, Legende). It does not translate Skyrim itself or other mods.
+Usage: F1 > Polyglot > Languages. Pick a language for all supported mods at once or for each one on its own.
 Automatic follows the game's language. The master switch turns the framework off: every mod then works as without it.
 After a switch, a notice names every part that changes only after a restart.
 
