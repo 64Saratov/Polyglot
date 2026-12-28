@@ -19,7 +19,7 @@ Dynamic Translation Framework (DTF) is a different mod with a different job, and
 
 | | Polyglot | Dynamic Translation Framework |
 |---|---|---|
-| What it does | Mods ask it for their texts in the language the player picked. It switches live, per mod. | It fills SkyUI/Scaleform `$` keys with text computed at run time, through a hook on the game's Scaleform translator. |
+| What it does | Mods ask it for their texts in the language the player picked. It switches per mod, live where the mod can redraw (otherwise it names what needs a restart). | It fills SkyUI/Scaleform `$` keys with text computed at run time, through a hook on the game's Scaleform translator. |
 | DLL / plugin name | `Polyglot.dll` / `Polyglot` | `DynamicTranslationFrameworkSE.dll` |
 | Folder | `Data\SKSE\Plugins\Polyglot\` | `Data\SKSE\Plugins\DynamicTranslationFramework\` |
 | Papyrus script | `Polyglot` | `DynamicTranslationFramework` |
