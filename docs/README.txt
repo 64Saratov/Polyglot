@@ -1,4 +1,4 @@
-Polyglot - In-Game Translation Framework 1.0.1
+Polyglot - In-Game Translation Framework 1.0.2
 Copyright (C) 2026 LencevioX
 
 Polyglot.dll and the Papyrus script Polyglot are free software: you can redistribute them and/or modify them under

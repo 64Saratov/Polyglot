@@ -28,13 +28,23 @@ string Function T(string en)
 EndFunction
 
 ; "Restart required for: {0}" -> with the text put in
+; Note: no parameter may be called modName, Papyrus would read SKI_ConfigBase's property ModName instead.
 string Function T1(string en, string a)
 	string s = T(en)
 	int p = StringUtil.Find(s, "{0}")
 	if p < 0
 		return s + " " + a
 	endif
-	return StringUtil.Substring(s, 0, p) + a + StringUtil.Substring(s, p + 3)
+	; Substring with length 0 means "to the end", so the part before {0} needs its own case
+	string head = ""
+	if p > 0
+		head = StringUtil.Substring(s, 0, p)
+	endif
+	string rest = ""
+	if p + 3 < StringUtil.GetLength(s)
+		rest = StringUtil.Substring(s, p + 3)
+	endif
+	return head + a + rest
 EndFunction
 
 string Function Shown(string code)
@@ -61,8 +71,8 @@ string Function NoteText()
 	return note
 EndFunction
 
-string Function ModLabel(string modName)
-	string d = Polyglot.GetDisplayName(modName)
+string Function ModLabel(string which)
+	string d = Polyglot.GetDisplayName(which)
 	string tail = " (not running)"
 	int n = StringUtil.GetLength(d) - StringUtil.GetLength(tail)
 	if n > 0 && StringUtil.Substring(d, n) == tail
@@ -115,8 +125,8 @@ Event OnOptionSelect(int option)
 EndEvent
 
 ; menu: Automatic, English, then every language with a file
-Function OpenMenu(string modName, string current)
-	string[] langs = Polyglot.GetLanguages(modName)
+Function OpenMenu(string which, string current)
+	string[] langs = Polyglot.GetLanguages(which)
 	menuCodes = Utility.CreateStringArray(langs.Length + 2)
 	string[] labels = Utility.CreateStringArray(langs.Length + 2)
 	menuCodes[0] = "AUTO"
