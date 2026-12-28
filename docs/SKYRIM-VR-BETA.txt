@@ -1,0 +1,34 @@
+Polyglot - Skyrim VR beta (UNTESTED)
+====================================
+
+This is the normal Polyglot. Its DLL is built with CommonLibSSE-NG for SE, AE and VR in one file, so it should
+load under SKSEVR. It has NOT been tested in VR: the author does not own Skyrim VR. Polyglot patches nothing in
+the game and uses no fixed game addresses of its own, so it should work, but please treat it as a beta.
+
+Needs: Skyrim VR with SKSEVR and "VR Address Library for SKSEVR".
+
+What works in VR:
+- Mods that use Polyglot get their translations (C++ API and Papyrus API), switched live.
+- Choosing the language in the settings file (see below).
+
+What may not work in VR:
+- The in-game menu (F1 > Polyglot) is drawn by SKSE Menu Framework. As far as we know there is no VR build of
+  SKSE Menu Framework. Without it there is no in-game switch - use the settings file instead.
+
+Choosing the language without the menu:
+Documents\My Games\Skyrim VR\SKSE\Polyglot\Settings.ini (Polyglot writes it on the first start; create it if missing)
+
+  [General]
+  Enabled = 1
+  Default = GERMAN        ; AUTO (follows the game's language), ENGLISH, GERMAN, FRENCH, ...
+  [Mods]
+  MCMReplacer = ENGLISH   ; optional: one line per mod that should differ from Default
+
+Edit it with the game closed. Mods that use Polyglot need their own VR build too.
+
+If something goes wrong, please report on the Nexus page with:
+- your SKSEVR version
+- Documents\My Games\Skyrim VR\SKSE\Polyglot.log (with the game closed)
+- a crash log, if the game crashed
+
+Your saves are safe either way: Polyglot writes nothing into them. Remove the mod and everything is as before.
