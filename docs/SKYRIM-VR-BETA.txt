@@ -5,17 +5,25 @@ This is the normal Polyglot. Its DLL is built with CommonLibSSE-NG for SE, AE an
 load under SKSEVR. It has NOT been tested in VR: the author does not own Skyrim VR. Polyglot patches nothing in
 the game and uses no fixed game addresses of its own, so it should work, but please treat it as a beta.
 
+Polyglot only translates mods that support it (they register with it and bring translations for it).
+It does not translate Skyrim itself or other mods.
+
 Needs: Skyrim VR with SKSEVR and "VR Address Library for SKSEVR".
+For the language switch in game: SkyUI VR (MCM page "Polyglot").
 
 What works in VR:
 - Mods that use Polyglot get their translations (C++ API and Papyrus API), switched live.
-- Choosing the language in the settings file (see below).
+- The MCM page "Polyglot" (SkyUI VR): master switch, "All mods" and one row per supported mod.
+- The settings file (see below), if you prefer.
 
-What may not work in VR:
-- The in-game menu (F1 > Polyglot) is drawn by SKSE Menu Framework. As far as we know there is no VR build of
-  SKSE Menu Framework. Without it there is no in-game switch - use the settings file instead.
+What does not work in VR:
+- The F1 menu. It is drawn by SKSE Menu Framework, and as far as we know there is no VR build of it.
+  Use the MCM page instead.
 
-Choosing the language without the menu:
+Polyglot.esp (the MCM page) is flagged as a light plugin. Skyrim VR without an ESL support mod loads it as a
+normal plugin: that is fine, it then uses one regular plugin slot.
+
+Choosing the language in the settings file:
 Documents\My Games\Skyrim VR\SKSE\Polyglot\Settings.ini (create the folder and the file if they do not exist yet)
 
   [General]
@@ -31,7 +39,5 @@ If something goes wrong, please report on the Nexus page with:
 - Documents\My Games\Skyrim VR\SKSE\Polyglot.log (with the game closed)
 - a crash log, if the game crashed
 
-Polyglot only translates mods that support it (they register with it and bring translations for it).
-It does not translate Skyrim itself or other mods.
-
-Your saves are safe either way: Polyglot writes nothing into them. Remove the mod and everything is as before.
+Your saves are safe: the only thing in them is the small quest of the MCM page. Removing Polyglot later leaves
+only that harmless leftover; your other mods simply show English again.

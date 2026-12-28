@@ -46,6 +46,41 @@ namespace
 	bool PSetLanguage(RE::StaticFunctionTag*, RE::BSFixedString mod, RE::BSFixedString setting) { return TF::SetLanguage(mod.c_str(), setting.c_str()); }
 	bool PIsEnabled(RE::StaticFunctionTag*) { return TF::Enabled(); }
 	void PSetEnabled(RE::StaticFunctionTag*, bool on) { TF::SetEnabled(on); }
+	// for menus in Papyrus (Polyglot's own MCM page: SE, AE and VR, where SKSE Menu Framework is missing)
+	std::vector<RE::BSFixedString> PGetMods(RE::StaticFunctionTag*)
+	{
+		std::vector<RE::BSFixedString> r;
+		for (auto& m : TF::Mods()) r.emplace_back(m.name);
+		return r;
+	}
+	RE::BSFixedString PGetDisplayName(RE::StaticFunctionTag*, RE::BSFixedString mod)
+	{
+		for (auto& m : TF::Mods())
+			if (_stricmp(m.name.c_str(), mod.c_str()) == 0) return m.registered ? m.display : m.display + " (not running)";
+		return mod;
+	}
+	RE::BSFixedString PGetSetting(RE::StaticFunctionTag*, RE::BSFixedString mod)
+	{
+		if (mod.empty()) return TF::DefaultSetting();
+		auto s = TF::Api()->GetSetting(mod.c_str());
+		return s ? s : "AUTO";
+	}
+	std::vector<RE::BSFixedString> PGetLanguages(RE::StaticFunctionTag*, RE::BSFixedString mod)
+	{
+		std::vector<RE::BSFixedString> r;
+		if (mod.empty()) {
+			for (auto& l : TF::AllLanguages()) r.emplace_back(l.code);
+			return r;
+		}
+		for (auto& m : TF::Mods())
+			if (_stricmp(m.name.c_str(), mod.c_str()) == 0)
+				for (auto& l : m.langs) r.emplace_back(l.code);
+		return r;
+	}
+	RE::BSFixedString PGetLanguageName(RE::StaticFunctionTag*, RE::BSFixedString code) { return TF::LanguageName(code.c_str()); }
+	RE::BSFixedString PGetRestartNote(RE::StaticFunctionTag*) { return TF::RestartNote(); }
+	void PClearRestartNote(RE::StaticFunctionTag*) { TF::ClearRestartNote(); }
+	void PReloadFiles(RE::StaticFunctionTag*) { TF::Reload(); }
 
 	bool RegisterFuncs(RE::BSScript::IVirtualMachine* vm)
 	{
@@ -56,6 +91,14 @@ namespace
 		vm->RegisterFunction("SetLanguage", s, PSetLanguage);
 		vm->RegisterFunction("IsEnabled", s, PIsEnabled);
 		vm->RegisterFunction("SetEnabled", s, PSetEnabled);
+		vm->RegisterFunction("GetMods", s, PGetMods);
+		vm->RegisterFunction("GetDisplayName", s, PGetDisplayName);
+		vm->RegisterFunction("GetSetting", s, PGetSetting);
+		vm->RegisterFunction("GetLanguages", s, PGetLanguages);
+		vm->RegisterFunction("GetLanguageName", s, PGetLanguageName);
+		vm->RegisterFunction("GetRestartNote", s, PGetRestartNote);
+		vm->RegisterFunction("ClearRestartNote", s, PClearRestartNote);
+		vm->RegisterFunction("ReloadFiles", s, PReloadFiles);
 		return true;
 	}
 

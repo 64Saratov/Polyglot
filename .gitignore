@@ -12,3 +12,6 @@
 !/docs/
 !/tools/
 !/data/
+
+/tools/EspBuilder/bin/
+/tools/EspBuilder/obj/

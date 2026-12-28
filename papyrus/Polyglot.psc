@@ -12,3 +12,20 @@ string Function GetLanguage(string modName) global native
 bool Function SetLanguage(string modName, string setting) global native
 bool Function IsEnabled() global native
 Function SetEnabled(bool on) global native
+
+; ---- for language menus in Papyrus (1.0.1+) ----
+; internal names of all mods that registered or brought translation files
+string[] Function GetMods() global native
+; the name shown for a mod ("... (not running)" if it brought files but did not register)
+string Function GetDisplayName(string modName) global native
+; the setting for a mod: "AUTO", "ENGLISH" or a code; modName "" = the setting for all mods
+string Function GetSetting(string modName) global native
+; language codes with a translation file for this mod; modName "" = any mod
+string[] Function GetLanguages(string modName) global native
+; the name of a language in that language ("Deutsch" for "GERMAN")
+string Function GetLanguageName(string code) global native
+; "Restart required for: My Mod (MCM page)" after a switch, else ""
+string Function GetRestartNote() global native
+Function ClearRestartNote() global native
+; read the translation files again
+Function ReloadFiles() global native

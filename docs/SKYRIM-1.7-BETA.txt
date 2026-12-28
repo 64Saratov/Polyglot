@@ -8,8 +8,9 @@ game and uses no fixed game addresses of its own, so the port should work, but p
 
 Use it only on Skyrim 1.7.x. On SE 1.5.97 and AE 1.6.x use the main file.
 
-The in-game menu (F1) is drawn by SKSE Menu Framework, so you also need a SKSE Menu Framework build that runs
-on Skyrim 1.7. Without it, mods still get their translations, but you cannot switch languages in game.
+To switch languages in game you need one of: a SKSE Menu Framework build that runs on Skyrim 1.7 (F1 menu), or
+SkyUI (MCM page "Polyglot"). Without either, mods still get their translations; choose the language in
+Documents\My Games\Skyrim Special Edition\SKSE\Polyglot\Settings.ini.
 
 Mods that use Polyglot need their own 1.7 build too.
 
@@ -21,4 +22,5 @@ If something goes wrong, please report on the Nexus page with:
 Polyglot only translates mods that support it (they register with it and bring translations for it).
 It does not translate Skyrim itself or other mods.
 
-Your saves are safe either way: Polyglot writes nothing into them. Remove the mod and everything is as before.
+Your saves are safe: the only thing in them is the small quest of the MCM page. Removing Polyglot later leaves
+only that harmless leftover; your other mods simply show English again.

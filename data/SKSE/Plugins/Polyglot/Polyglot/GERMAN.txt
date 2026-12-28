@@ -21,3 +21,9 @@ Now	Aktuell
 , {0} texts	, {0} Texte
  by {0}	 von {0}
  - no translation files	 – keine Übersetzungsdateien
+# MCM page (1.0.1)
+OK	OK
+No mod has registered yet.	Noch keine Mod hat sich angemeldet.
+One language for every mod. This also sets every row on the right to it.	Eine Sprache für alle Mods. Setzt auch jede Zeile rechts darauf.
+Reads the translation files again (new or changed files) without leaving the game.	Liest die Übersetzungsdateien neu ein (neue oder geänderte Dateien), ohne das Spiel zu verlassen.
+These parts change only after a restart. Everything else has changed already.	Diese Teile wechseln erst nach einem Neustart. Alles andere hat schon gewechselt.
