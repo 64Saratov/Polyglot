@@ -16,7 +16,7 @@ What may not work in VR:
   SKSE Menu Framework. Without it there is no in-game switch - use the settings file instead.
 
 Choosing the language without the menu:
-Documents\My Games\Skyrim VR\SKSE\Polyglot\Settings.ini (Polyglot writes it on the first start; create it if missing)
+Documents\My Games\Skyrim VR\SKSE\Polyglot\Settings.ini (create the folder and the file if they do not exist yet)
 
   [General]
   Enabled = 1
